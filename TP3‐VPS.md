@@ -1,7 +1,7 @@
 # TP3 : Sécurisation des VPS
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  Demarcq, Lemaire et Henrard
+Date de réalisation : 21 Février 2025
 ## 
 ## 1. Mise en oeuvre de la procédure de sécurisation proposée par OVH
 
@@ -9,7 +9,7 @@ Dans la TODO list ci-dessous, merci d'indiquer ce qui est réalisé et de docume
 
 Indiquez également soigneusement, pour chaque point, comment vous avez **validé** son implémentation. 
 
-- [ ] Mettre à jour le système d'exploitation
+- [ g] Mettre à jour le système d'exploitation
 - [ ] Modifier le port d'écoute SSH par défaut.  
 - [ ] Créer un utilisateur avec des droits restreints
 - [ ] Désactiver l'accès SSH de l'utilisateur ```root```
