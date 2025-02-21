@@ -17,12 +17,21 @@ Indiquez également soigneusement, pour chaque point, comment vous avez **valid�
 
 `sudo nano /etc/ssh/sshd_config`
 
+Il faut modifier la ligne `Port 22` en un autre port situé entre 49152 et 65335
+![image](https://github.com/user-attachments/assets/7a33bd48-fbd2-4488-9567-e08097956470)
+
+
 `sudo systemctl restart sshd`
 - [ ] Créer un utilisateur avec des droits restreints
+
+![image](https://github.com/user-attachments/assets/8a1ba9ae-51c6-42aa-90a6-87bd6019c42c)
+
+![image](https://github.com/user-attachments/assets/9a927f13-8b76-4b6d-8e4d-8127d95e6685)
 
 
 - [ ] Désactiver l'accès SSH de l'utilisateur ```root```
 
+![image](https://github.com/user-attachments/assets/c70afc37-81d4-4679-90a2-a8b365de98c6)
 
 - [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
