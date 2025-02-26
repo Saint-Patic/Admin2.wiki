@@ -9,11 +9,11 @@ Dans la TODO list ci-dessous, merci d'indiquer ce qui est réalisé et de docume
 
 Indiquez également soigneusement, pour chaque point, comment vous avez **validé** son implémentation. 
 
-- [ ] Mettre à jour le système d'exploitation
+- [x] Mettre à jour le système d'exploitation
 
 `sudo apt update && sudo apt upgrade`
 
-- [ ] Modifier le port d'écoute SSH par défaut. 
+- [x] Modifier le port d'écoute SSH par défaut. 
 
 `sudo nano /etc/ssh/sshd_config`
 
@@ -22,7 +22,7 @@ Il faut modifier la ligne `Port 22` en un autre port situé entre 49152 et 65535
 
 
 `sudo systemctl restart sshd`
-- [ ] Créer un utilisateur avec des droits restreints
+- [x] Créer un utilisateur avec des droits restreints
 
 ![image](https://github.com/user-attachments/assets/48621447-15a4-472f-b85a-1c242856756c)
 
@@ -31,15 +31,18 @@ Il faut modifier la ligne `Port 22` en un autre port situé entre 49152 et 65535
 ![image](https://github.com/user-attachments/assets/9a927f13-8b76-4b6d-8e4d-8127d95e6685)
 
 
-- [ ] Désactiver l'accès SSH de l'utilisateur ```root```
+- [x] Désactiver l'accès SSH de l'utilisateur ```root```
 
 ![image](https://github.com/user-attachments/assets/95df0190-ac1f-4822-997f-8c6e3cd6a8ee)
 
 ![image](https://github.com/user-attachments/assets/c70afc37-81d4-4679-90a2-a8b365de98c6)
 
-- [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+- [x] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
-
+1. installer le pare feu: `sudo apt-get install iptables`
+2. pour n'autoriser que le trafic SSH, on utilise la commande `sudo iptables -A INPUT -p tcp --dport x -j ACCEPT` (_x_ est le numéro de port ssh défini plus tôt)
+3. sauver les réglages : `sudo -s iptables-save -c`
+4. redémarrer le système : `sudo systemctl restart fail2ban`
 - [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
 
