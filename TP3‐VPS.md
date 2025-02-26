@@ -43,8 +43,13 @@ Il faut modifier la ligne `Port 22` en un autre port situé entre 49152 et 65535
 2. pour n'autoriser que le trafic SSH, on utilise la commande `sudo iptables -A INPUT -p tcp --dport x -j ACCEPT` (_x_ est le numéro de port ssh défini plus tôt)
 3. sauver les réglages : `sudo -s iptables-save -c`
 4. redémarrer le système : `sudo systemctl restart fail2ban`
-- [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
-
+- [x] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+1. installer fail2ba, : `sudo apt install fail2ban`
+2. copier le fichier jail et le modifier : `sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local` puis `sudo nano /etc/fail2ban/jail.local`
+3. modifier le nombre d'essai de mot de passe et le temps de ban s'il y a trop d'essais incorrects. La zone a modifié se trouve dans le bas du fichier. 
+<img width="392" alt="image" src="https://github.com/user-attachments/assets/3278275e-2b9c-425a-8585-6081d6bf9929" />
+Dans cet exemple, si une tentative de connexion SSH échoue trois fois en cinq minutes, la période d’interdiction des IP sera de 30 minutes.
+4. relancer le système : `sudo systemctl restart fail2ban`-> `sudo systemctl status fail2ban`
 
 ## 2. Mise en place de l'authentification SSH par clé
 Indiquez si cette étape est mise en place, et documentez vos commandes.
