@@ -34,7 +34,9 @@ Quelle procédure de gestion des configurations votre groupe a-t'il choisi ?
 
 ### 1.2.1 Premier test du container
 
-Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions.  
+Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions. 
+D'abord nous avons utiliser un port différent du 53 au niveau du docker car a la création du docker il disait que le port 53 du vps était déjà utiliser et refusait de créer le docker. Nous avons mappé le port 50000 du vps au port 53 du docker DNS.
+En réalisant la commande *dig @localhost -p 50000 www.google.be* nous avons eu une réponse qui nous fait penser que le service DNS de base sans configuration supplémentaire fonctionne comme un résolveur DNS récursif. 
 ### 1.2.2. Configuration du mode autoritaire 
 
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
