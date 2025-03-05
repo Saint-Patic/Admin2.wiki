@@ -21,12 +21,15 @@ Quelle sera votre hiérarchie de répertoires?
 
 Quelle structure allez-vous donner au repository et au wiki ?  
 
+
+Le wiki et le repository seront divisés en bloc représentant chaque tp. 
+
 **Méthode de configuration**
 
 Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
-### Nom de domaine 
 
-/ 
+### Nom de domaine 
+```l2-1.ephec-ti.be```
 ## 1.2. Mise en place du serveur autoritaire
 
 ### 1.2.1 Premier test du container
