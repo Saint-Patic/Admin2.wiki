@@ -36,9 +36,10 @@ Quelle procédure de gestion des configurations votre groupe a-t'il choisi ?
 
 Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions. 
 
-D'abord nous avons utiliser un port différent du 53 au niveau du docker car a la création du docker, il disait que le port 53 du vps était déjà utiliser et refusait de créer le docker. Nous avons mappé le port 50000 du vps au port 53 du docker DNS.
-En réalisant la commande `dig @localhost -p 50000 www.google.be` nous avons eu une réponse qui nous fait penser que le service DNS de base sans configuration supplémentaire fonctionne comme un résolveur DNS récursif. Voici la réponse reçue :
-![image](https://github.com/user-attachments/assets/942743b9-b2e2-4ac8-a336-a9111f7a9d2b)
+Apres avoir kill le processus sur le port 53 du vps, nous avons pu mapper le container bind sur le port 53 du vps. 
+le résultat ressemble a cela : 
+![image](https://github.com/user-attachments/assets/b4002ab1-9757-4f87-bd0f-1c73cdc0b8bd)
+
 
 ### 1.2.2. Configuration du mode autoritaire 
 
