@@ -12,6 +12,9 @@ Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 ## 3.1. Isolation de la base de données
 
 - Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.  
+
+![image](https://github.com/user-attachments/assets/a687d01f-e51c-4fb4-8681-d5f729b008eb)
+
 - Etablissez une procédure de validation de l'isolation de la base de données.  
 
 ## 3.2. Configuration d'un utilisateur non privilégié
