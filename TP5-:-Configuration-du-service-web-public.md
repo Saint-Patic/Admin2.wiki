@@ -58,6 +58,9 @@ Prouvez, via quelques screenshots bien choisis et soigneusement expliqués, le b
 
 ![image](https://github.com/user-attachments/assets/cfcc4e36-7ab3-476c-a2e2-6a88d63561d1)
 
+![image](https://github.com/user-attachments/assets/e5ec23e2-dbdc-42a8-8882-db5172025388)
+
+
 
 - Rédigez une procédure de validation et les scenarii qu'elle comporte.  
 - Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
