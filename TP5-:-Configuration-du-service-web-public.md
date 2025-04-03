@@ -56,6 +56,9 @@ Prouvez, via quelques screenshots bien choisis et soigneusement expliqués, le b
 
 ![image](https://github.com/user-attachments/assets/43c42e1d-0ae3-4fd4-bbe8-47145413a536)
 
+![image](https://github.com/user-attachments/assets/cfcc4e36-7ab3-476c-a2e2-6a88d63561d1)
+
+
 - Rédigez une procédure de validation et les scenarii qu'elle comporte.  
 - Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
 - Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
