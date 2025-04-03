@@ -17,6 +17,11 @@ Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 
 - Etablissez une procédure de validation de l'isolation de la base de données.  
 
+![image](https://github.com/user-attachments/assets/d87e165f-4001-475f-a425-a792d45c6d12)
+
+![image](https://github.com/user-attachments/assets/c51402da-fd5e-4f62-b6ed-7c6c12bee4d4)
+
+
 ## 3.2. Configuration d'un utilisateur non privilégié
 
 - Documentez les modifications effectuées
