@@ -39,6 +39,11 @@ _fichier de zone :_
 ![image](https://github.com/user-attachments/assets/dccfc957-e699-4459-95b9-f944b1c6e7e6)
 
 - la configuration des logs. 
+_nginx.conf :_
+
+![image](https://github.com/user-attachments/assets/c2bb7a82-0b3b-436c-9b7f-60c28a7e5601)
+
+![image](https://github.com/user-attachments/assets/a2f74188-718d-4981-8251-8cd5cb8f5cd5)
 
 Prouvez, via quelques screenshots bien choisis et soigneusement expliqués, le bon fonctionnement de chaque élément.   
 
@@ -46,6 +51,9 @@ Prouvez, via quelques screenshots bien choisis et soigneusement expliqués, le b
 # 2. Site web dynamique
 
 - Documentez la mise en oeuvre de votre site web dynamique.  
+
+![image](https://github.com/user-attachments/assets/7c762d61-bee2-4ff9-b366-6911d685e19a)
+
 - Rédigez une procédure de validation et les scenarii qu'elle comporte.  
 - Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
 - Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
