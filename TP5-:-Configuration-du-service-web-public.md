@@ -32,6 +32,10 @@ _Dockerfile :_
 
 ![image](https://github.com/user-attachments/assets/4f0c5c4f-c48f-4d67-924e-3976a2ab44e4)
 
+_fichier de zone :_
+
+![image](https://github.com/user-attachments/assets/f3ff1c18-54bf-4026-a62e-3f2415f2a116)
+
 ![image](https://github.com/user-attachments/assets/dccfc957-e699-4459-95b9-f944b1c6e7e6)
 
 - la configuration des logs. 
