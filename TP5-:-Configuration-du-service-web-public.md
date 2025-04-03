@@ -10,7 +10,30 @@ Pour le service Web en particulier : quelle organisation utilisez-vous pour vos 
 
 Documentez la première version de votre configuration Web avec : 
 - la configuration de base pour le premier site
+
+_nginx.conf :_
+
+![image](https://github.com/user-attachments/assets/4a3eea4e-78a5-4ba9-9b33-c534a85640ec)
+
+_Dockerfile :_
+
+![image](https://github.com/user-attachments/assets/edb43daa-f337-4541-81e2-a30ec3ac493a)
+
+![image](https://github.com/user-attachments/assets/b170ef12-0bc2-43a0-90c3-1d023a055afb)
+
+
 - le Virtual Hosting
+
+_nginx.conf :_
+
+![image](https://github.com/user-attachments/assets/343f7949-3e88-4443-a465-7c63b617f510)
+
+_Dockerfile :_
+
+![image](https://github.com/user-attachments/assets/4f0c5c4f-c48f-4d67-924e-3976a2ab44e4)
+
+![image](https://github.com/user-attachments/assets/dccfc957-e699-4459-95b9-f944b1c6e7e6)
+
 - la configuration des logs. 
 
 Prouvez, via quelques screenshots bien choisis et soigneusement expliqués, le bon fonctionnement de chaque élément.   
