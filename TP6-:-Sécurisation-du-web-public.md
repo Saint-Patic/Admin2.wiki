@@ -58,6 +58,9 @@ Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 ### 4.1.1. Génération du certificat auto-signé avec OpenSSL
 
  - Montrez par un screenshot la mise en place de votre certificat auto-signé.  
+![image](https://github.com/user-attachments/assets/429737ea-2a82-4e28-845e-e91325ef5f84)
+![image1](https://github.com/user-attachments/assets/fc1b5ebc-2b54-4d9f-8ce7-74a802c056df)
+
 
 {: .question }
 >Que pense votre navigateur du certificat utilisé ?  Pourquoi ? Expliquez la problématique qui est ici mise en évidence.  
@@ -66,7 +69,14 @@ Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 
 - Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle.  
 
+![image3](https://github.com/user-attachments/assets/738613ef-9667-44fd-ba35-c568cf7ae18e)
+
 ![image](https://github.com/user-attachments/assets/00acc578-13f4-4e79-974c-c5f3714ef524)
+
+![image](https://github.com/user-attachments/assets/e62a2f58-8364-4927-9c23-2fe310f2c04b)
+
+![image](https://github.com/user-attachments/assets/23ee7eac-a512-425b-b13b-d0d0853b4679)
+
 
 ## 4.2. Obtention d'un certificat Let's Encrypt pour le site ```www```
 
