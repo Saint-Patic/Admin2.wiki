@@ -26,14 +26,30 @@ Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 
 - Documentez les modifications effectuées
 - Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB. 
+
+![image](https://github.com/user-attachments/assets/a65382ef-dbe8-472a-97ad-6c6b65f8597e)
+
+![image](https://github.com/user-attachments/assets/fca1f897-fd52-4338-b7a6-c389c27dc160)
+
+![image](https://github.com/user-attachments/assets/22e7adb8-ed84-4dd6-8fd7-d276f5053e7e)
+
+![image](https://github.com/user-attachments/assets/9567b505-aefd-42dd-8b9b-002c52ea3451)
+
+
 ## 3.3.  Backup de la DB
 
 - Documentez la procédure de backup de votre base de données. 
+
+![image](https://github.com/user-attachments/assets/85ab3d8b-134f-4cb8-bd73-fba67203d891)
+
+
 - Si vous avez réalisé le bonus proposé, documentez-le et prouvez son fonctionnement.    
 
 ## 3.4. Logs de la DB
 
 - Documentez brièvement comment accéder aux logs de la DB. 
+
+![image](https://github.com/user-attachments/assets/8940c057-613c-403f-ab4e-fefbf998d613)
 
 # 4. Sécurisation des communications avec HTTPS
 
