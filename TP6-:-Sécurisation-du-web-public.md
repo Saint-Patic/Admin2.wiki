@@ -61,6 +61,8 @@ Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 ![image](https://github.com/user-attachments/assets/429737ea-2a82-4e28-845e-e91325ef5f84)
 ![image1](https://github.com/user-attachments/assets/fc1b5ebc-2b54-4d9f-8ce7-74a802c056df)
 
+le chemin a changé , les certificats se trouvent dans common/admin2/certificate
+
 
 {: .question }
 >Que pense votre navigateur du certificat utilisé ?  Pourquoi ? Expliquez la problématique qui est ici mise en évidence.  
