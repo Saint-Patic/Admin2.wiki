@@ -66,6 +66,7 @@ Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 
 - Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle.  
 
+![image](https://github.com/user-attachments/assets/00acc578-13f4-4e79-974c-c5f3714ef524)
 
 ## 4.2. Obtention d'un certificat Let's Encrypt pour le site ```www```
 
