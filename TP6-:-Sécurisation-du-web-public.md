@@ -108,14 +108,31 @@ Il est composé de 3 parties :
 
 Ils sont stockés dans /etc/letsencrypt/live/www.l2-1.ephec-ti.be
 
-
 >2. Vérifiez votre configuration ```nginx```: qu'est ce qui a changé? 
+
+La ligne qui concerne le chemin vers le certificat est gérée par certbot : 
+
+![image](https://github.com/user-attachments/assets/0b9ce379-5738-485f-87b8-ff0869d99c98)
+
 >3. Vérifiez si votre site web possède à présent un certificat signé par Let's Encrypt et s'il est accepté par votre navigateur
->4. Examinez le certificat reçu avec l'outil OpenSSL, et identifiez les champs indiquant la signature du CA. 
->5. Vérifiez également le statut HTTPS du second Virtual Host : ```blog.lx-y.ephec-ti.be```.  Que se passe-t-il?  Comment pouvez-vous corriger ça ? 
 
 ![image](https://github.com/user-attachments/assets/f37c6f45-996d-4efa-9087-16e5412a740b)
 
+>4. Examinez le certificat reçu avec l'outil OpenSSL, et identifiez les champs indiquant la signature du CA. 
+
+![image](https://github.com/user-attachments/assets/a2276fbb-619d-4e8c-b90d-ce03cd245930)
+
+>5. Vérifiez également le statut HTTPS du second Virtual Host : ```blog.lx-y.ephec-ti.be```.  Que se passe-t-il?  Comment pouvez-vous corriger ça ? 
+
+On peut voir que notre site n'est pas encore sécurisé, il va falloir aussi lui générer un certificat :
+
+![image](https://github.com/user-attachments/assets/c677edde-7165-4306-b448-df01b7980c3e)
+
+![image](https://github.com/user-attachments/assets/51b553de-c469-4f17-a712-feea3e4a3d37)
+
+![image](https://github.com/user-attachments/assets/f3b8fb78-7d5f-4f34-af8c-39971c41568e)
+
+![image](https://github.com/user-attachments/assets/f0aea788-3944-4749-8eb9-1c135b9593a9)
 
 
 ## 4.3.  Obtention manuelle d'un certificat pour le domaine
