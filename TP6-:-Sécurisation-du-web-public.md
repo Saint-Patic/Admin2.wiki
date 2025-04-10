@@ -101,6 +101,7 @@ Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtu
 	- Voyez-vous le certificat reçu? De combien de parties se compose-t-il? 
 
 Il est composé de 3 parties :
+
 ![image](https://github.com/user-attachments/assets/8f93917b-e10a-4231-92f9-fb5406529ab5)
 
 	- Où sont stockés les fichiers du certificat et de la clé privée générées par ```certbot```?
