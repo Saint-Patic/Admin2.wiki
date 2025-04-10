@@ -105,6 +105,10 @@ Il est composé de 3 parties :
 ![image](https://github.com/user-attachments/assets/8f93917b-e10a-4231-92f9-fb5406529ab5)
 
 	- Où sont stockés les fichiers du certificat et de la clé privée générées par ```certbot```?
+
+Ils sont stockés dans /etc/letsencrypt/live/www.l2-1.ephec-ti.be
+
+
 >2. Vérifiez votre configuration ```nginx```: qu'est ce qui a changé? 
 >3. Vérifiez si votre site web possède à présent un certificat signé par Let's Encrypt et s'il est accepté par votre navigateur
 >4. Examinez le certificat reçu avec l'outil OpenSSL, et identifiez les champs indiquant la signature du CA. 
