@@ -87,14 +87,29 @@ Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtu
 {: .question}
 >1. Examinez les logs dans le fichier ```/var/log/letsencrypt/letsencrypt.log```
 	- Trouvez les trois challenges ACME proposés par let's encrypt, et le token utilisé 
+
+![image](https://github.com/user-attachments/assets/9720046c-45db-4a43-a5f0-b3b410e05f20)
+
 	- Trouvez la configuration nginx temporaire utilisée par certbot pour répondre au challenge
+
+![image](https://github.com/user-attachments/assets/09294e21-afa2-43da-8087-4627ee0ab597)
+
 	- Quelle est l'URL où se trouve le token sur votre serveur nginx? 
+
+![image](https://github.com/user-attachments/assets/7b73d8a1-7ce5-4b0b-af0d-43205b773f4d)
+
 	- Voyez-vous le certificat reçu? De combien de parties se compose-t-il? 
+
+Il est composé de 3 parties :
+![image](https://github.com/user-attachments/assets/8f93917b-e10a-4231-92f9-fb5406529ab5)
+
 	- Où sont stockés les fichiers du certificat et de la clé privée générées par ```certbot```?
 >2. Vérifiez votre configuration ```nginx```: qu'est ce qui a changé? 
 >3. Vérifiez si votre site web possède à présent un certificat signé par Let's Encrypt et s'il est accepté par votre navigateur
 >4. Examinez le certificat reçu avec l'outil OpenSSL, et identifiez les champs indiquant la signature du CA. 
 >5. Vérifiez également le statut HTTPS du second Virtual Host : ```blog.lx-y.ephec-ti.be```.  Que se passe-t-il?  Comment pouvez-vous corriger ça ? 
+
+![image](https://github.com/user-attachments/assets/f37c6f45-996d-4efa-9087-16e5412a740b)
 
 
 
