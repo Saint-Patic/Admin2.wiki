@@ -15,6 +15,13 @@ Documentez brièvement la répartition de vos services sur les différents VPS, 
 - Indiquez les tests effectués pour vérifier le bon fonctionnement du service mail, sous forme d'une procédure de validation. 
 - Montrez le résultat de cette première évaluation du service mail avec MXToolbox. 
 
+![image](https://github.com/user-attachments/assets/659add6a-1d0a-4e9e-b060-abf3fa9a5e07)
+
+On a créer les deux fichiers demandés :
+
+![image](https://github.com/user-attachments/assets/de3e39ce-2976-4175-aacc-be406d4ba448)
+
+
 ### Réponses aux questions
 
 1. Comment sont gérés les utilisateurs?  Via les utilisateurs Unix, un fichier, une DB? 
