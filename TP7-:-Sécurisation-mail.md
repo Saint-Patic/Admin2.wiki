@@ -69,9 +69,18 @@ Il s'agit de maildir dans notre cas :
 ### Réponses aux questions
 
 - Indiquez et analyser les ports ouverts pour le chiffrement du mail
+
+Les ports qui sont ouverts sont le 465 pour SMTP avec SSL/TLS implicite et le 993 pour IMAP
+
 - Analysez votre capture WiresharkDémarrez une capture Wireshark sur votre poste client avant d'envoyer un message depuis un compte de votre domaine, puis de le recevoir.  
-	- Pour l'envoi, quel est le numéro de port utilisé?  S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?
-	- Même question pour la réception.  
+	- Pour l'envoi, quel est le numéro de port utilisé?  S'agit-il de TLS implicite ou explicite (voir STARTTLS) ? Le port utilisé est 465 avec TLS implicite
+ 
+	- Même question pour la réception.  Le port utilisé est 993
+
+![image](https://github.com/user-attachments/assets/2e2be824-7146-4619-a39b-5c4e0f8ee30c)
+
+![image](https://github.com/user-attachments/assets/45eb19a2-6cc8-4c6d-a4ac-0856a930a306)
+
 
 ### Bonus
 Documentez les éventuels bonus mis en place.  
@@ -80,17 +89,63 @@ Documentez les éventuels bonus mis en place.
 
 ### 2.2.1. L'alignement des records MX-PTR-A 
 
-Documentez et commentez le résultat MXToolbox de cette étape.  
+Documentez et commentez le résultat MXToolbox de cette étape. 
+
+Pour le MX, on constate que le DMARC échoue car il n'est tout simplement pas encore configuré :
+
+![image](https://github.com/user-attachments/assets/7f969837-43ac-4379-bafa-2b2761cd7625)
+
+Pour les deux suivants, on constate que le DNS fonctionne parfaitement et la bonne IP et inversement :
+
+![image](https://github.com/user-attachments/assets/a03ce58e-dc1c-47b3-b0c1-cd0c4a4fc32b)
+
+![image](https://github.com/user-attachments/assets/3a43bcd3-7cd6-409e-9153-51a6b413402e)
+ 
 ### 2.2.2. SPF
 
 - Documentez et commentez le résultat MXToolbox de cette étape.  
+
+Ce SPF autorise uniquement les serveurs listés comme MX du domaine à envoyer des mails, et rejette tous les autres (-all).
+
+![image](https://github.com/user-attachments/assets/45243175-3701-4234-9444-773477a7007d)
+
+![image](https://github.com/user-attachments/assets/54e0177b-9944-4671-b259-730562330319)
+
 - Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.  
+
+![image](https://github.com/user-attachments/assets/87212a0f-ad1e-4cb2-bdb9-949e6fddd8af)
+
 
 ### 2.2.3. DKIM
 
 - Documentez brièvement les étapes de mise en place du DKIM. 
+
+Génération des clés DKIM :
+
+![image](https://github.com/user-attachments/assets/cdd25518-ff96-4bab-9e3a-d0412f8deb09)
+
+On rajoute le RR concernant DKIM :
+
+![image](https://github.com/user-attachments/assets/17bcfb85-8d03-45da-86e6-c2bae4ec712d)
+
+Maintenant, DKIM est bien reconnu :
+
+![image](https://github.com/user-attachments/assets/70ad2c74-c143-458e-bd67-46c2369d064a)
+
 - Validez cette configuration en montrant un en-tête de mail
+
+On peut voir que la signature a est valide :
+
+![image](https://github.com/user-attachments/assets/9c4f2bc4-c3fc-4b40-9032-165b2eefc986)
+
 - Montrez et commentez le résultat de l'analyse DKIM Validator. 
+
+La variable `result` indique que la signature est `pass`, ce qui signifie que la signature DKIM est valide :
+
+![image](https://github.com/user-attachments/assets/1582adc0-7f69-441a-a30a-51f91fbcec4b)
+
+![image](https://github.com/user-attachments/assets/20fe4839-ddbf-4e0e-a347-f01e1bafb8ba)
+
 
 ### 2.2.4. DMARC
 
