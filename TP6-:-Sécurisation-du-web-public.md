@@ -138,3 +138,7 @@ On peut voir que notre site n'est pas encore sécurisé, il va falloir aussi lui
 ## 4.3.  Obtention manuelle d'un certificat pour le domaine
 
 Si vous avez réalisé l'obtention d'un certificat wildcard, documentez la procédure et prouvez qu'elle fonctionne sur votre domaine (par ex. via des screenshots). 
+
+l'étoile (*) devant le domaine montre bien que notre certificat est actif sur nos sites :
+
+![image](https://github.com/user-attachments/assets/eff7be23-bb6e-4e2e-9943-cfb416e719f5)
