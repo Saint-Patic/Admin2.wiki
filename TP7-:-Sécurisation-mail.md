@@ -1,7 +1,7 @@
 # TP7 : Sécurisation du service mail
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  DEMARCQ Alexis, HENRARD Quentin et LEMAIRE Nathan
+Date de réalisation : 17/04/2025
 
 # Introduction
 
@@ -27,12 +27,39 @@ Modification des volumes du fichier compose pour inclure le certificat et modifi
 
 ![image](https://github.com/user-attachments/assets/32e89df8-e8a6-4e3d-8892-4b42f17d9d2c)
 
+Création des différents users et alias :
+
+![image](https://github.com/user-attachments/assets/1697a803-97f5-47ed-93d0-6fbe5b180845)
+
+Configuration de Thunderbird pour les deux users :
+
+![image](https://github.com/user-attachments/assets/8b67be76-74d0-4b86-b7ab-9d808bcdf654)
+![image](https://github.com/user-attachments/assets/9c0e081a-075d-4ebd-a944-a96ecae777e4)
+
+Tests envoi de mails :
+
+![image](https://github.com/user-attachments/assets/ff864d5d-b324-4105-b496-ef364f0e0293)
+
+![image](https://github.com/user-attachments/assets/1eb1281e-dcb9-412f-a669-b7c5a4d120b4)
+
+![image](https://github.com/user-attachments/assets/39c72ca5-f205-4f2d-9531-6b3f34cbe0f5)
+
+![image](https://github.com/user-attachments/assets/782f4ee7-5630-4f1a-966d-5ff709a77122)
+
 
 ### Réponses aux questions
 
 1. Comment sont gérés les utilisateurs?  Via les utilisateurs Unix, un fichier, une DB? 
+
+Les utilisateurs se trouvent dans un fichier dans le container mail :
+
+![image](https://github.com/user-attachments/assets/aeea6e3a-9b89-4d84-a4c7-7ff449765ac2)
+
 2. Quel est le format de mailbox utilisé?  
 
+Il s'agit de maildir dans notre cas :
+
+![image](https://github.com/user-attachments/assets/b358e1d1-ddeb-4b36-8fcb-37cfcb729688)
 
 # 2. Sécurisation du service mail
 
