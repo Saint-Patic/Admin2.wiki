@@ -151,13 +151,41 @@ La variable `result` indique que la signature est `pass`, ce qui signifie que la
 
 
 - Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu.  
+
+On a ajouté le RR après avoir compléter le formulaire DMARC :
+
+![image](https://github.com/user-attachments/assets/a86c99a8-2050-438f-b71f-ba11455979e6)
+
+L’outil MxToolbox renvoie quand même un "erreur" mais qui n'est pas si grave car il s'agit du test par défaut pour le domaine `ephec-ti.be`. Pour corriger ce problème, on pourrait rajouter un RR DMARc pour ce domaine.
+
+![image](https://github.com/user-attachments/assets/cef25e45-d205-414c-bc1e-83de82224077)
+
 - Montrez le score SpamAssassin et commentez-le.  Comment l'optimiser?  
+
+Notre score est bas, ce qui signifie qu'il ne le considère pas comme un spam. Pour mieux optimiser, on constate que la signature DKIM est valide mais pas complément, y remédier serait une bonne optimisation.
+ 
+![image](https://github.com/user-attachments/assets/46e4f5da-2c2e-4797-a7ee-96e71ec49c37)
+
+![image](https://github.com/user-attachments/assets/e07708d4-94c8-42f0-8f88-0ea9a668956a)
 
 ## 2.3. Filtrage du spam
 
 - Documentez brièvement l'activation et la configuration de SpamAssassin.  
+
+On a changer la valeur de la variable d’environnement SPAMASSASSIN à 1 et redémarrer le service mail.
+
+![image](https://github.com/user-attachments/assets/d9af13fa-f7a7-46ad-b111-891bd151b201)
+
 - Validez son fonctionnement via la réception d'un email valide
+
+![image](https://github.com/user-attachments/assets/945fa6dd-7c4c-4f92-8d35-2835c836ea38)
+
 - Validez son fonctionnement via la réception d'un email suspect
+
+Le mail est directement apparu dans les courriers indésirables de la boite mail et l'on peut bien voir le score très élevé qui signifie bien que c'est un spam.
+
+![image](https://github.com/user-attachments/assets/a8c5a5d8-e130-4812-b37e-0232a98ce912)
+
 
 # 3. Serveur mail secondaire (bonus)
 Si vous avez mis en place un serveur mail secondaire, documentez la configuration choisie.  
