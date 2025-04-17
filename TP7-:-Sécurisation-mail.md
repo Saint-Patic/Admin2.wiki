@@ -21,6 +21,12 @@ On a créer les deux fichiers demandés :
 
 ![image](https://github.com/user-attachments/assets/de3e39ce-2976-4175-aacc-be406d4ba448)
 
+Modification des volumes du fichier compose pour inclure le certificat et modification de la variable SSL_TYPE:
+
+![image](https://github.com/user-attachments/assets/f7c72971-8a8f-42cd-85d7-15accaf5fddb)
+
+![image](https://github.com/user-attachments/assets/32e89df8-e8a6-4e3d-8892-4b42f17d9d2c)
+
 
 ### Réponses aux questions
 
