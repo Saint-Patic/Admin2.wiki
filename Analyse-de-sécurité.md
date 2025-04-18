@@ -2,7 +2,7 @@
 
 ## Schéma réseau
 
-
+![image](https://github.com/user-attachments/assets/d08509a8-66b4-4db8-94de-f00d5906782d)
 
 # Lister les vulnérabilités et menaces pesant sur ces biens
 # Evaluer les risques
