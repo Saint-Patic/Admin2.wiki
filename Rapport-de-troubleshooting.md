@@ -1,24 +1,94 @@
 # 1. Bug report
 
-Cette section doit être publiée à deux endroits : 
-- dans la section Issues de votre repository de groupe
-- dans la page Wiki contenant l'ensemble de votre rapport de troubleshooting
+## Description du bug
 
-Elle contiendra les éléments suivants : 
+Le container www redémarrait en boucle. En analysant les logs, nous avons constaté que le serveur refusait de démarrer à cause de l’absence des certificats TLS nécessaires à la configuration HTTPS.
 
-- Un titre, décrivant brièvement mais précisément le bug et son contexte
-- Un descriptif du bug, avec des screenshots illustrant les symptômes, avec :  
-	- le résultat normalement attendu
-	- le résultat obtenu (bug)
-- Un descriptif du système dans lequel le bug se produit
-	- infrastructure impliquée (idéalement avec un schéma)
-	- logiciels utilisés (avec leur version)
-	- configurations utilisées (pointeurs vers les fichiers)
-- Les étapes précises pour reproduire le bug
-- Eventuellement (pour l'issue Github) : un début d'analyse, listant quelques symptômes déjà collectés avec : 
-	- la commande ou l'outil utilisé, et dans quel contexte (machine source et machine cible notamment)
-	- le résultat obtenu  (screenshot)
-	- la conclusion que vous tirez de cette étape d'analyse
+Ce bug se produisait dès que l’on tentait de lancer le service avec `docker compose up` sur une machine où les certificats TLS n'étaient plus présents dans le répertoire /etc/letsencrypt/live/.
+
+## Résultat attendu
+
+![Image](https://github.com/user-attachments/assets/86f41121-9aa9-43a0-8915-2cfa4087526d)
+
+## Résultat obtenu (bug) + logs
+
+On a utilisé les logs et la commande `docker ps` pour constater que le container www n'arrêtait pas de restart
+
+![Image](https://github.com/user-attachments/assets/fe2da131-64e4-417f-ae86-046d41c4e544)
+
+![Image](https://github.com/user-attachments/assets/e44d5217-b6f3-4648-a20e-1af7beed5744)
+
+## Schéma réseau
+
+![Image](https://github.com/user-attachments/assets/eb7f75dc-960a-4360-8f5e-d232e4062972)
+
+## Logiciels utilisés
+
+Docker version 28.0.0, build f9ced58
+
+Docker Compose version v2.33.0
+
+nginx version: nginx/1.27.4
+
+certbot 2.1.0
+
+## Config nginx.conf (minimalist)
+
+<pre>
+events {
+}
+
+http {
+        log_format log_per_virtualhost '[$host] $remote_addr [$time_local]  $status '
+                        '"$request" $body_bytes_sent';
+    access_log /dev/stdout log_per_virtualhost;
+    error_log /dev/stderr;
+
+    server {
+        listen 80;
+        server_name www.l2-1.ephec-ti.be;
+        return 301 https://$host$request_uri;
+    }
+
+    server {
+        listen 443 ssl;
+        server_name www.l2-1.ephec-ti.be;
+
+        ssl_certificate /etc/letsencrypt/live/www.l2-1.ephec-ti.be/fullchain.pem;
+        ssl_certificate_key /etc/letsencrypt/live/www.l2-1.ephec-ti.be/privkey.pem;
+
+        index index.html;
+        root /var/www/html/www/;
+
+        location ~* \.php$ {
+                fastcgi_pass php:9000;
+                include fastcgi_params;
+                fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        }
+    }
+</pre>
+
+## Config docker-compose.yml (minimalist)
+
+<pre>
+services:
+  web:
+    build: www
+    container_name: www
+    ports:
+      - "80:80/tcp"
+      - "443:443/tcp"
+    restart: unless-stopped
+    volumes:
+      - ./www:/var/www/html/www
+      - ./certificate:/etc/ssl/certs
+      - ./certificate:/etc/ssl/private
+      - /etc/letsencrypt:/etc/letsencrypt
+    depends_on:
+      - php
+    networks:
+      - dmz_net
+</pre>
 
 # 2. Analyse du problème
 
