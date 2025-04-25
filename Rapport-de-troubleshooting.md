@@ -124,6 +124,20 @@ Détaillez ici ce qui posait problème  :
 # 4. Correction du bug
 Donner les étapes pour corriger le bug. 
 
+On peut régler le problème de deux manières, soit en revenant à l'étape précédente en utilisant les certificats auto signés soit en regénérant de nouveaux certificats avec Certbot.
+
+## 1ère solution (temporaire)
+
+![image](https://github.com/user-attachments/assets/a894659c-84fb-432b-904c-082f906af71a)
+
+## 2ème solution (meilleure et sécurisée)
+
+Régénérer les certificats TLS avec Certbot :
+
+`certbot --nginx -d www.l2-1.ephec-ti.be`
+
+S’assurer que le dossier /etc/letsencrypt/live/www.l2-1.ephec-ti.be/ contient bien fullchain.pem et privkey.pem avec la commande `ls -l /etc/letsencrypt/live/www.l2-1.ephec-ti.be/`. Redémarrer ensuite le container une fois les certificats restaurés
+
 # 5. Validation
 
 
