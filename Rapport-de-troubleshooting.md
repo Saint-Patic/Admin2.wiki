@@ -142,7 +142,3 @@ Régénérer les certificats TLS avec Certbot :
 S’assurer que le dossier /etc/letsencrypt/live/www.l2-1.ephec-ti.be/ contient bien fullchain.pem et privkey.pem avec la commande `ls -l /etc/letsencrypt/live/www.l2-1.ephec-ti.be/`. Redémarrer ensuite le container une fois les certificats restaurés
 
 # 5. Validation
-
-
-## Vérification
-- Appliquez votre procédure et prouvez, en copiant ou en montrant un screenshot du résultat de chaque commande, que votre problème est résolu.
