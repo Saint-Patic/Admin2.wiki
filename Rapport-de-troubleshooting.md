@@ -124,15 +124,8 @@ Détaillez ici ce qui posait problème  :
 # 4. Correction du bug
 Donner les étapes pour corriger le bug. 
 
-On peut régler le problème de deux manières, soit en revenant à l'étape précédente en utilisant les certificats auto signés soit en regénérant de nouveaux certificats avec Certbot.
-
 # 5. Validation
 
-## Procédure
-Documentez les étapes d' procédure de validation pour s'assurer que le bug est bien solutionné.  
-1.  Commande 1 - résultat attendu
-2. Commande 2 - résultat attendu
-3. ... 
 
 ## Vérification
 - Appliquez votre procédure et prouvez, en copiant ou en montrant un screenshot du résultat de chaque commande, que votre problème est résolu.
