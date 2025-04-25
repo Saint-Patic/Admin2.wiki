@@ -142,3 +142,32 @@ Régénérer les certificats TLS avec Certbot :
 S’assurer que le dossier /etc/letsencrypt/live/www.l2-1.ephec-ti.be/ contient bien fullchain.pem et privkey.pem avec la commande `ls -l /etc/letsencrypt/live/www.l2-1.ephec-ti.be/`. Redémarrer ensuite le container une fois les certificats restaurés
 
 # 5. Validation
+
+## Procédure
+Documentez les étapes d' procédure de validation pour s'assurer que le bug est bien solutionné.  
+1.  `ls -l /etc/letsencrypt/live/www.l2-1.ephec-ti.be/`
+
+**Résultat attendu :** présence des fichiers fullchain.pem et privkey.pem
+
+2. `docker compose up -d`
+
+**Résultat attendu :** container www passe en statut "Up"
+
+3. `curl -I https://www.l2-1.ephec-ti.be`
+
+**Résultat attendu :** réponse `HTTP/2 200 OK` avec certificat valide
+
+4. `docker logs www`
+
+**Résultat attendu :** plus d'erreurs liées à TLS
+
+## Vérification
+- Appliquez votre procédure et prouvez, en copiant ou en montrant un screenshot du résultat de chaque commande, que votre problème est résolu.
+
+`docker ps -a`
+
+![Image](https://github.com/user-attachments/assets/86f41121-9aa9-43a0-8915-2cfa4087526d)
+
+Certificat accepté par le navigateur
+
+![image](https://github.com/user-attachments/assets/f37c6f45-996d-4efa-9087-16e5412a740b)
