@@ -117,9 +117,12 @@ Dans cette section, vous listez systématiquement tous les symptômes collectés
 # 3. Explication du problème 
 Détaillez ici ce qui posait problème  : 
 - Le bug en lui-même : ligne de config erronnée, opération non effectuée, ... 
-	- Ex : le serveur DNS n'a pas été redémarré après modification du fichier de zone
+
+Nginx est configuré pour utiliser HTTPS avec des certificats TLS qui ne sont pas présents dans le répertoire `/etc/letsencrypt/live/www.l2-1.ephec-ti.be/`. Lors du démarrage, l’absence de ces fichiers déclenche une erreur dans Nginx, ce qui fait planter le container immédiatement. On a mis en paramètre du docker `restart: unless-stopped`, ce qui relance automatiquement le container, créant une boucle infinie. Depuis, on a eu un problème qui faisait crash le VPS à cause d'un bouclage infini. Monsieur Dubruille nous a donc conseillé de l'enlever.
+
 - L'explication : pourquoi cette erreur a mené aux symptômes observés.  
-	- Ex : Tant que les configurations ne sont pas rechargées par ex. par un redémarrage, le serveur continue sur la version du fichier de zone qu'il a en mémoire, sans tenir compte des changements effectués sur le disque.  
+
+Nginx ne peut pas démarrer sans les certificats si la section HTTPS est activée. Le container Docker ne pouvant pas maintenir le service actif, il est redémarré en boucle.
 
 # 4. Correction du bug
 Donner les étapes pour corriger le bug. 
