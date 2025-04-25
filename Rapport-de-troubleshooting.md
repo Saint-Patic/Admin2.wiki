@@ -97,16 +97,22 @@ Dans cette section, vous listez systématiquement tous les symptômes collectés
 - le résultat obtenu  (screenshot)
 - la conclusion que vous tirez de cette étape d'analyse
 
-## Exemple de premier symptôme
-- Commande : depuis un poste client sur Internet, effectuer un ```ping www.lx-y.ephec-ti.be```. 
-- Résultat obtenu : 100% de perte, request timeout
-- Conclusions : 
-	- Le ping a pu partir vers une adresse IP => La résolution DNS a renvoyé une adresse
-	- Le ping n'est pas revenu => l'hôte est down ou les messages ICMP sont filtrés.  
-## Second symptome
-- Commande : ....
-- Résultat obtenu : ... 
-- Conclusions : .... 
+## Premier symptôme : Container www redémarre en boucle
+- Commande : `docker ps -a` sur notre VPS
+- Résultat obtenu : ![Image](https://github.com/user-attachments/assets/fe2da131-64e4-417f-ae86-046d41c4e544)
+
+- Conclusions : Le container n'arrive pas à démarrer et ce met à redémarrer à l'infini
+  
+## Second symptome : Logs du container
+- Commande : `docker logs www`
+- Résultat obtenu : ![Image](https://github.com/user-attachments/assets/e44d5217-b6f3-4648-a20e-1af7beed5744)
+
+- Conclusions : Le container n'arrive pas à démarrer car les certificats sont manquants à l’emplacement souhaités `/etc/letsencrypt/live/www.l2-1.ephec-ti.be/`
+
+## Troisième symptome : Vérif de l'arborescence
+- Commande : `ls -l /etc/letsencrypt/live/www.l2-1.ephec-ti.be/`
+- Résultat obtenu : Le répertoire est vide
+- Conclusions : Les certificats sont absents probablement par mauvaise manip
 
 # 3. Explication du problème 
 Détaillez ici ce qui posait problème  : 
@@ -117,6 +123,8 @@ Détaillez ici ce qui posait problème  :
 
 # 4. Correction du bug
 Donner les étapes pour corriger le bug. 
+
+On peut régler le problème de deux manières, soit en revenant à l'étape précédente en utilisant les certificats auto signés soit en regénérant de nouveaux certificats avec Certbot.
 
 # 5. Validation
 
