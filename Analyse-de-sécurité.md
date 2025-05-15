@@ -1,4 +1,4 @@
-**Petite mention: il y a des choses à laquelle on ne savait pas quoi trop répondre car notre VPS est mort ce vendredi. Pour une raison qui nous échappe, il a crash dans la nuit. Dubruille nous a aidé mais sans succès, du coup on a dû le reset mais on a tjrs pas eu le temps de le reconfiguré.**
+Auteurs: Mr. Alexis Demarcq, Mr. Quentin Henrard et Mr. Nathan Lemaire
 
 # 1 - Identifier les biens à protéger
 
