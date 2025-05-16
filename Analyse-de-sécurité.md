@@ -4,17 +4,37 @@ Auteurs: Mr. Alexis Demarcq, Mr. Quentin Henrard et Mr. Nathan Lemaire
 
 ## Schéma réseau
 
-![image](https://github.com/user-attachments/assets/d08509a8-66b4-4db8-94de-f00d5906782d)
+![image](https://github.com/user-attachments/assets/28498abb-e1ed-4cca-9959-fcb1ae866cca)
 
-Légende : Ce qui ressemble à une gaufre pas très appétissante est censé être le pare-feu 
+
 
 # 2 - Lister les vulnérabilités et menaces pesant sur ces biens
 
-- La DB
-- Les configs du serveur mail
-- Les configs du serveur dns
-- Les confifs du dmz
-- Les configs du nginx
+### a) Config faites maison
+* Erreurs de configuration ce qui peut entraîner plusieurs problèmes différents comme le DNS qui ne fonctionne pas correctement
+* Aucune garantie que le système va tenir sur le long terme car non testé
+* Protection moins fiable contre des attaques DoS ou autre
+
+### b) Services sur un même VPS
+* Si une panne se présente, tous les services tombent en même temps
+* Conflits de ports
+* Surcharge du VPS à cause de toutes les configs qui peut amener à des ralentissements
+* Si attaque réussit, accès à tous les services
+
+### c) Chiffrement TLS/SSL et certificats
+* Si manquant, données et mots de passe exposés(MITM)
+* Oublie potentiel du renouvellement des certificats
+* Certificats mal générés: mauvais nom de domaine
+
+### d) Maintenance
+* Si oublie de mise à jour, les protocoles de sécurité et les services seront obsolètes
+* En cas d'incident, il y aura une perte des données si aucune sauvegarde n'est prévue
+
+### e) Serveur mail non sécurisé
+* Pourrait être utilisé comme relais pour distribuer des spams (open relay)
+* Données contenues dans les mails pourront être volées
+* Interception des mails si aucun certificat mis en place
+* Risques de spoofing et de pishing si absence de SPF ou DKIM ou DMARC
 
 
 # 3 - Evaluer les risques
