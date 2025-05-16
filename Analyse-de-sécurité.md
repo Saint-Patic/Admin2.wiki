@@ -54,8 +54,46 @@ Auteurs: Mr. Alexis Demarcq, Mr. Quentin Henrard et Mr. Nathan Lemaire
 
 
 # 5 - Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
+Même après la mise en place de mesures de sécurité, des risques résiduels subsistent. Il faut donc organiser une réaction en cas d'incident dans notre infrastructure.
 
+### Détection
+* Surveillance des logs des différents services pour détecter des comportements anormaux
+* Outils d’analyse de sécurité comme fail2ban pour alerter en cas d’accès suspects ou de tentatives d’intrusion
+* Monitoring réseau via netstat ou nmap pour détecter les ouvertures de ports non autorisées
+
+### Réaction
+* Procédure d’arrêt rapide de certains services si un comportement malveillant est détecté
+* Communication interne claire : qui est responsable, quoi faire selon le type d’incident
+* Blocage immédiat d’IP malveillantes avec iptables et fail2ban
+
+### Récupération
+* Sauvegardes régulières et vérifiées des bases de données et des fichiers critiques.
+* Reconstruction rapide de services à partir d’images Docker saines.
+* Documentation des incidents pour améliorer la prévention future (retour d’expérience).
+
+## Organisation de la réponse en cas d’incident
+* Détection de l’incident
+* Réaction à l’incident
+* Récupération après incident
+
+En ce qui concerne le RPO (Recovery Point Objective) et le RTO (Recovery Time Objective):
+* RPO fixé à 3/4h car nos données sur le VPS ne sont pas très importantes vu qu'il s'agit que d'un travail scolaire. Mais si on parle au niveau d'une entreprise, il faut absolument réduire ce temps à 1h maximum car ils ce sont des données beaucoup plus sensibles.
+* RTO fixé à 7h, cela peut paraître beaucoup mais c'est surtout car nous sommes encore en formation. Plus tard, ce temps pourra être largement réduit proportionnellement à notre maîtrise dans ce domaine
 
 
 # 6 - Evaluer et maintenir les contre-mesures
+Pour s'assurer et maintenir nos contre-mesures, nous devons les revoir le plus souvent possible pour les mettre à jours par rapport au potentielles failles ou attaques observés par exemple dans les logs. Il faut absolument aussi maintenir le VPS à jour le plus souvent possible pour garantir une stabilité maximale.
 
+## Évaluation régulière de l’efficacité
+
+- Tests réguliers de sécurité
+- Analyse des logs
+- Suivi des indicateurs de sécurité
+- Audit de configuration
+
+## Mise à jour et maintenance continue
+
+- Mises à jour régulières
+- Revue des configurations de sécurité
+- Rotation des logs et sauvegardes
+- Formation continue
