@@ -39,10 +39,14 @@ Auteurs: Mr. Alexis Demarcq, Mr. Quentin Henrard et Mr. Nathan Lemaire
 
 # 3 - Evaluer les risques
 
-- Vols des données de la db
-- Toutes les confis sur un seul vps : faille d'un des containers qui compromettrai le vps 
-- Risques du serveur mail : utilisé comme relai pour envoyer des spams
-- Risque de se faire DDoS le dns si mal protégé
+| N° | Menace / Vulnérabilité                                                                 | Impact  | Probabilité | Niveau de risque | Mesures de sécurité                                      |
+|----|------------------------------------------------------------------------------------------|---------|--------------|------------------|----------------------------------------------------------|
+| a  | Erreurs de config, DNS mal configuré, faible protection DoS, stabilité non garantie     | Élevé   | Moyenne      | Élevé            | Revue régulière des configs, tests, durcissement         |
+| b  | Panne globale, conflits de ports, surcharge VPS, surface d'attaque plus large           | Élevé   | Élevée       | Élevé         | Isolation par conteneurs, supervision, firewall   |
+| c  | Données exposées (MITM), oublis de renouvellement, certificat mal généré                | Élevé   | Moyenne      | Élevé            | Surveillance auto, renouvellement via Certbot  |
+| d  | Obsolescence logicielle, perte de données                                                | Élevé   | Moyenne      | Élevé            | Mises à jour régulières, backup planifié et vérifié      |
+| e  | Relais de spam (open relay), vol/interception de mails, spoofing                        | Élevé   | Élevée       | Élevé         | Configuration stricte, TLS, SPF, DKIM, DMARC             |
+
 
 
 # 4 - Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
