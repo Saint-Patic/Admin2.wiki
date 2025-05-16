@@ -51,41 +51,11 @@ Auteurs: Mr. Alexis Demarcq, Mr. Quentin Henrard et Mr. Nathan Lemaire
 
 # 4 - Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
 
-- Filtrage du réseau : utilisation d'un pare-feu
-- Isolation des containers : ne pas utiliser un seul container qui contiendrai toutes les configurations mais un par serveur
-- Utilisation de Fail2Ban pour éviter que des bots accèdent au vps
-- Créer une clé ssh qui n'est utilisé que pour accéder au vps 
-- Durcir les règles des services pour une meilleur protection
- 
+
+
 # 5 - Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
 
-## Risques résiduels possibles
 
-Parmi les principaux risques qui peuvent persister malgré les protections mises en place, on peut identifier :
-
-- Les failles inconnues
-- Des attaques par force brute
-- Des erreurs de configuration
-- Des fuites de données
-
-## Organisation de la réponse en cas d’incident
-
-- Détection de l’incident
-- Réaction à l’incident
-- Récupération après incident
 
 # 6 - Evaluer et maintenir les contre-mesures
 
-## Évaluation régulière de l’efficacité
-
-- Tests réguliers de sécurité
-- Analyse des logs
-- Suivi des indicateurs de sécurité
-- Audit de configuration
-
-## Mise à jour et maintenance continue
-
-- Mises à jour régulières
-- Revue des configurations de sécurité
-- Rotation des logs et sauvegardes
-- Formation continue
