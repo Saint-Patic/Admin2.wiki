@@ -53,7 +53,23 @@ Voici une représentation de notre réseau VPS, il comprend un pare-feu, ici ipt
 
 
 # 4 - Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
+Différentes contre-mesures ont été appliquées pour obtenir une bonne sécurisation de notre VPS.
 
+### Accès au VPS
+* Accès au VPS uniquement possible via une clé ssh unique à chaque membres du groupe et sans mot de passe pour une meilleure sécurisation de l'accès au VPS
+* Port par défaut de connexion modifié
+
+### Pare-feu et service de bannissement
+* Ajout d'un pare-feu pour sécurisé le VPS contre les attaques
+* Ajout de fail2ban pour bannir les IPs qui tentent d'accéder au VPS sur plusieurs tentatives ratées
+
+### Droits restreints
+Les utilisateurs que nous utilisons pour les TPs disposent des droits les plus bas possibles, comme ça même si quelqu'un arrive à s'y connecter, il sera restreint dans ces "mouvements".
+
+### Maintenance du VPS et des certificats
+* Mises à jour régulières des logiciels et des différents services
+* Renouvellement automatiques des certificats avec certbot pour ne jamais en manquer
+* Consultations régulières des logs pour vérifier l'activité sur le VPS et vérifier que tout est en ordre
 
 
 # 5 - Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
