@@ -6,7 +6,10 @@ Auteurs: Mr. Alexis Demarcq, Mr. Quentin Henrard et Mr. Nathan Lemaire
 
 ![image](https://github.com/user-attachments/assets/28498abb-e1ed-4cca-9959-fcb1ae866cca)
 
-
+Voici une représentation de notre réseau VPS, il comprend un pare-feu, ici iptables, pour sécurisé les ports ouverts, comme 80 et 443 pour HTTP et HTTPS, sur notre VPS mais nous disposons aussi de fail2ban qui permet d'exclure des IPs suspectes qui essaieraient d'attaquer notre VPS. Il y a 3 grandes parties dans notre réseau :
+* WWW: composé lui même d'un docker nginx, un autre PHP et enfin d'une base de données MariaDB. La db et PHP sont isolés grâce à un réseau DMZ et communique entre-eux par une connexion DB_NET. Notre service WWW utilise les ports 80 pour HTTP et 443 pour HTTPS.
+* DNS: permet de lancer notre DNS pour résoudre notre sous-domaine, le port utilisé est le 53.
+* Mail:gère notre réseau mail via les ports 25, 143, 465, 587 et 993.
 
 # 2 - Lister les vulnérabilités et menaces pesant sur ces biens
 
