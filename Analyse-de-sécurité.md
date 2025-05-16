@@ -96,7 +96,7 @@ Même après la mise en place de mesures de sécurité, des risques résiduels s
 * Récupération après incident
 
 En ce qui concerne le RPO (Recovery Point Objective) et le RTO (Recovery Time Objective):
-* RPO fixé à 3/4h car nos données sur le VPS ne sont pas très importantes vu qu'il s'agit que d'un travail scolaire. Mais si on parle au niveau d'une entreprise, il faut absolument réduire ce temps à 1h maximum car ils ce sont des données beaucoup plus sensibles.
+* RPO fixé à 3/4h car nos données sur le VPS ne sont pas très importantes vu qu'il s'agit que d'un travail scolaire. Mais si on parle au niveau d'une entreprise, il faut absolument réduire ce temps à 1h maximum car il s’agit de données beaucoup plus sensibles.
 * RTO fixé à 7h, cela peut paraître beaucoup mais c'est surtout car nous sommes encore en formation. Plus tard, ce temps pourra être largement réduit proportionnellement à notre maîtrise dans ce domaine
 
 
