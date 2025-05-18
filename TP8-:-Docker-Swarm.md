@@ -5,6 +5,21 @@
 
 Documentez brièvement l'image que vous avez conçue et publiée sur le Docker Hub, ainsi que les vérifications effectuées pour valider son fonctionnement. 
 
+![image](https://github.com/user-attachments/assets/4a8b3b77-379d-4629-9705-6ddcd32ea174)
+
+common@vps-ed46046a:~/admin2/swarm$ curl http://l2-1.ephec-ti.be:8080
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>swarm</title>
+</head>
+<body>
+    <h1>Bienvenue sur le site swarm du groupe L2-1</h1>
+</body>
+</html>
+
 # 2. Mise en place de votre Swarm
 
 Documentez ce que vous avez mis en place pour obtenir votre Swarm.  En particulier, faites, pour chaque configuration testée, un schéma qui représente votre service avec les différents noeuds du swarm, leurs rôles respectifs et les containers qu'ils font tourner.  Notez, après chaque manipulation, vos observations et les conclusions que vous en tirez.  
