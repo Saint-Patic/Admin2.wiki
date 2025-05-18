@@ -5,20 +5,48 @@
 
 Documentez brièvement l'image que vous avez conçue et publiée sur le Docker Hub, ainsi que les vérifications effectuées pour valider son fonctionnement. 
 
+### Build et run de l'image:
+
+```
+docker run -d -p 8080:80 alexisdemarcq/nginx_swarm:1.0
+```
+
+```
+docker build -t alexisdemarcq/nginx_swarm:1.0 .
+```
+
+### Tests avec `curl` et sur un navigateur:
+
+```
+curl http://l2-1.ephec-ti.be:8080
+```
+
+![image](https://github.com/user-attachments/assets/584e74d7-d09f-485f-9ae2-ce07cac9327e)
+
 ![image](https://github.com/user-attachments/assets/4a8b3b77-379d-4629-9705-6ddcd32ea174)
 
-common@vps-ed46046a:~/admin2/swarm$ curl http://l2-1.ephec-ti.be:8080
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>swarm</title>
-</head>
-<body>
-    <h1>Bienvenue sur le site swarm du groupe L2-1</h1>
-</body>
-</html>
+### Publication de l'image sur dockerHub:
+
+```
+docker login
+```
+
+```
+docker push alexisdemarcq/nginx_swarm:1.0
+```
+
+![image](https://github.com/user-attachments/assets/f9f6eb9d-6262-41b5-8f73-f5ea8aeecc09)
+
+### Test depuis le VPS Rare de Mr. Alexis (54.36.181.205):
+
+```
+curl 54.36.181.205:8080
+```
+![image](https://github.com/user-attachments/assets/cc99a731-2e39-42c8-bbe4-399005198568)
+
+
+![image](https://github.com/user-attachments/assets/6a3ff4c6-4d03-4ceb-9aac-8f3b5e21f899)
+
 
 # 2. Mise en place de votre Swarm
 
