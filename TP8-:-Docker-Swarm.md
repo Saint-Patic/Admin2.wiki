@@ -78,9 +78,12 @@ Stopper docker sur un VPS:
 
 Documentez la mise en oeuvre du Round Robin DNS, et montrez qu'il fonctionne en documentant les commandes ou manipulations de validation.   
 
+![image](https://github.com/user-attachments/assets/3f38bca3-4772-4a23-9d01-4a25541b6b50)
+
+
 # 4. Pour aller plus loin
 
-Documentez vos recherches, manipulations et conclusions sur les trois points d'approfondissement proposés si vous les avez réalisés.  
+Documentez vos recherches, m anipulations et conclusions sur les trois points d'approfondissement proposés si vous les avez réalisés.  
 ## 4.1. Sécurité
 
 ## 4.2. Configuration (et secrets)
