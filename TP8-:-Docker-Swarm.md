@@ -57,8 +57,22 @@ Documentez ce que vous avez mis en place pour obtenir votre Swarm.  En particuli
 - Comment changer le type d'un node? 
 - Quelles commandes `docker node` sont disponibles, et lesquelles pourraient vous être utiles ? 
 - Après avoir lancé pour la première fois votre service, sur quels nodes ce service est-il exécuté?  Comment avez-vous obtenu la réponse ?
+```
+docker service create --name web -p 8080:80 --replicas 2 
+```
+![image](https://github.com/user-attachments/assets/58813032-bb57-41d1-80b0-aa893818c191)
+
 - Le service a été lancé sur un port spécifique.  Sur quel(s) VPS ce port est-il ouvert ? 
 - Que se passe-t'il si vous stoppez un node ?  Et si vous aviez 'scalé' votre service à un seul replica et que vous stoppez le node sur lequel il tourne ?
+
+```
+docker service update --image monuserdockerhub/monimage:2.0 web
+```
+Stopper docker sur un VPS:
+
+![image](https://github.com/user-attachments/assets/1487ffd0-3f31-4d63-a735-be03727c97a6)
+
+
 
 # 3. DNS Round robin
 
