@@ -8,7 +8,10 @@ Date de réalisation : ....................................
 
 ## Découverte du service Web 
 
-- Expliquez sur votre Wiki pourquoi l'utilisation de la directive `build`ne convient pas dans le contexte Docker Swarm. 
+- Expliquez sur votre Wiki pourquoi l'utilisation de la directive `build` ne convient pas dans le contexte Docker Swarm.
+
+Swarm utilse des images déjà construite pour ses services. Il faut avoir au préalable les avoir publiées sur DockerHub. La directive `build` construit une image à partir de fichiers mais cela ne fonctionne qu'en local. Si il y a une panne d'un VPS où le service tourne, il ne pourra être transféré et relancer sur un autre VPS, seul swarm le permet. 
+ 
 - Documentez sur votre Wiki les flux de données présents, en vous basant sur un schéma commenté.  
 
 <img src="../img/woody_base.png" width="700" />
