@@ -1,7 +1,7 @@
 # TP9 :  High Throughput on Woodytoys
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  Mr. Demarcq Alexis, Mr. Lemaire Nathan et Mr. Henrard Quentin
+Date de réalisation : 22/05/2025
 
 
 # 1. Un nouveau service Web pour WoodyToys avec Docker Stack
@@ -14,10 +14,11 @@ Swarm utilse des images déjà construite pour ses services. Il faut avoir au pr
  
 - Documentez sur votre Wiki les flux de données présents, en vous basant sur un schéma commenté.  
 
-<img src="../img/woody_base.png" width="700" />
-<figcaption><small>Stack Woodytoys</small></figcaption>
+![image](https://github.com/user-attachments/assets/a836afce-44d4-44c1-8a6e-4cc14fdd174f)<figcaption><small>Stack Woodytoys</small></figcaption>
 
+L'utilisateur va envoyer des requêtes HTTP avec son navigateur, c'est `nginx` qui va les recevoir et les traiter vu qu'ici il sert de frontend. Si les requêtes concernent uniquement des données statiques, c'est `nginx` lui-même qui va répondre.
 
+Si les requêtes concernent des données dynamiques, il va alors relayer à `Flask` qui lui va interagir avec la DB. Une fois les données récupérées et traiter, `Flask` va transmettre le résultat à `nginx` qui va pouvoir l'envoyé au à l'utilisateur.
 
 ## Déploiement sur Swarm
 
