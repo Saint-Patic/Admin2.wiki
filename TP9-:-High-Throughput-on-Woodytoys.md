@@ -23,14 +23,67 @@ Si les requêtes concernent des données dynamiques, il va alors relayer à `Fla
 ## Déploiement sur Swarm
 
 - Documentez l'adaptation du service afin de le faire tourner sur Swarm. 
+
+Il faut adapter le 
+
+```
+version: "3.9"
+
+services:
+  db:
+    image: alexisdemarcq/woody_database
+    cap_add:
+      - SYS_NICE
+    #restart: always
+    environment:
+      - MYSQL_DATABASE=woody
+      - MYSQL_ROOT_PASSWORD=pass
+    ports:
+      - '3306:3306'
+
+  api:
+    image: alexisdemarcq/woody_api
+    #restart: always
+    links:
+      - "db"
+
+  front:
+    image: alexisdemarcq/woody_front
+
+  reverse:
+    image: alexisdemarcq/woody_rp
+    ports:
+      - "80:8080"
+    depends_on:
+      - front
+      - api
+```
+
 - Documentez vos observation et analyses des limitations, en détaillant les performances chiffrées observées. 
+
+L'image est trèèèèèèèèèèèèèès longue à charger, elle prend plus de 16sec. Ce qui est ENORME!!! (Merci Jamy ;) )
+
+![image](https://github.com/user-attachments/assets/1b866be4-47aa-49b0-9d03-c88143bd17d3)
+
 - Documentez votre campagne de mesure
+
+Test avec la commande `time wget -r` et 1 replica pour chaque service:
+
+![image](https://github.com/user-attachments/assets/543467ba-f8af-4fa2-9590-1e3f672d86d1)
+
+Test avec la commande `time wget -r` et 3 replica pour chaque service:
+
+![image](https://github.com/user-attachments/assets/306f2390-e9d7-4feb-bd7b-96973cd34e97)
 
 
 #### Questions 
 >1. Est-ce que l'augmentation du nombre de replicas résout les problèmes ? Répondez en comparant les premiers chiffres de performance observés avec des mesures effectuées après la modification.  Pour chacune des trois limitations, commentez les éventuelles améliorations en étant critiques (les limitations artificielles ne sont peut-être pas représentatives de la réalité). 
+
+Le fait d'augmenter le nombre de replica ne permet même pas de gagner 1 seconde. Donc ce n'est pas la meilleure des solutions.
+
 >2. Est-ce qu'il y des choses que vous pouvez mettre en place au niveau de Docker Swarm (outre les réplicas) pour améliorer les performances ? (Hints: `healthchecks`(pour l'api) et `placement constraint` (pour la database))
 
+En complément des réplicas, on peut améliorer les performances de Docker Swarm en ajoutant des healthchecks pour l’API, afin de vérifier automatiquement son bon fonctionnement, ainsi que des contraintes de placement pour garantir que la base de données s’exécute sur un nœud adapté ce qui renforce la stabilité du système.
 
 # 2. Mise en place d'une cache
 
