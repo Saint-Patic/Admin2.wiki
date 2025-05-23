@@ -1,6 +1,7 @@
 # TP9 :  High Throughput on Woodytoys
 
 Noms des auteurs :  Mr. Demarcq Alexis, Mr. Lemaire Nathan et Mr. Henrard Quentin
+
 Date de réalisation : 22/05/2025
 
 
@@ -88,14 +89,95 @@ En complément des réplicas, on peut améliorer les performances de Docker Swar
 # 2. Mise en place d'une cache
 
 - Documentez la mise en place du service Redis
+
+On rajoute un service `Redis` dans le docker-compose.yml:
+
+```
+  redis:
+    image: redis:latest
+    networks:
+      woody_net:
+        aliases:
+          - redis
+
+    deploy:
+      replicas: 1
+```
+
+Fichier api/mian.py, section requête `heavy` modifiés:
+
+
+```
+import uuid
+from datetime import datetime
+
+from flask import Flask, request
+from flask_cors import CORS
+
+import redis
+
+import woody
+
+app = Flask('my_api')
+cors = CORS(app)
+
+redis_db = redis.Redis(host='redis', port=6379, db=0)
+
+
+@app.get('/api/ping')
+def ping():
+    return 'ping'
+
+
+# ### 1. Misc service ### (note: la traduction de miscellaneous est 'divers'
+@app.route('/api/misc/time', methods=['GET'])
+def get_time():
+    return f'misc: {datetime.now()}'
+
+
+@app.route('/api/misc/heavy', methods=['GET'])
+def get_heavy():
+    name = request.args.get('name')
+    if not name:
+        return 'Missing parameter: name', 400
+
+    cache_key = f"heavy:{name}"
+    cached_value = redis_db.get(cache_key)
+
+    if cached_value:
+        result = cached_value.decode('utf-8')
+        source = 'cache'
+    else:
+        result = woody.make_some_heavy_computation(name)
+        redis_db.setex(cache_key, 60, result)
+        source = 'computed'
+
+    return f'{datetime.now()} ({source}): {result}'
+```
+
 - Documentez les mesures de performances obtenues après cette modification. 
+
+Si on effectue une requête déjà effectuée auparavant, le temps de réponse devient extrêmement court. 
+
 - Analysez ces mesures : Est-ce que cette cache améliore les performances ? de combien ?
+
+Celà prenais 5sec pour la réquête heavy:
+
+![image](https://github.com/user-attachments/assets/290bcf09-f623-45b7-a7e2-661bcc69dd04)
+
+Il ne faut plus que 31ms mtn !!!
+
+![image](https://github.com/user-attachments/assets/e5d49aca-2b75-4ba3-af1d-292699c769e7)
+
 
 # 3. CDN
 
 - Documentez la mise en oeuvre du CDN dans le service Web
 - Documentez les mesures de performances obtenues après cette modification. 
 - Analysez les résultats obtenus.  
+
+![image](https://github.com/user-attachments/assets/a56b28ce-3edc-4dcb-b87e-e2da73424925)
+
 # 4. Database
 
 Citer et expliquer sur votre Wiki une solution pour améliorer les performances au niveau d'une DB? (une brève description et la présentation de l'un ou l'autre avantage, inconvenient, particularité, ... sont suffisants)
