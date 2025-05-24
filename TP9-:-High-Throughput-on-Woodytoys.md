@@ -184,7 +184,7 @@ Bah il me semble que c'est mieux d'avoir un site qui charge en 0,5 sec plutôt q
 
 # 4. Database
 
-Citer et expliquer sur votre Wiki une solution pour améliorer les performances au niveau d'une DB? (une brève description et la présentation de l'un ou l'autre avantage, inconvenient, particularité, ... sont suffisants)
+* Citer et expliquer sur votre Wiki une solution pour améliorer les performances au niveau d'une DB? (une brève description et la présentation de l'un ou l'autre avantage, inconvenient, particularité, ... sont suffisants)
 
 Pour améliorer les performances, on utilise une réplication de base de données : une base principale gère les écritures, tandis qu’une réplique s’occupe des lectures. Cela permet de répartir la charge, d'accélérer les requêtes de lecture, tout en gardant les écritures centralisées.
 
