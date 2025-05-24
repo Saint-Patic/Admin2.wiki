@@ -25,7 +25,7 @@ Si les requêtes concernent des données dynamiques, il va alors relayer à `Fla
 
 - Documentez l'adaptation du service afin de le faire tourner sur Swarm. 
 
-Il faut adapter le 
+Il faut adapter le `docker-compose.yml` pour qu'il utilise des `images` plutôt que des `build`
 
 ```
 version: "3.9"
@@ -96,15 +96,12 @@ On rajoute un service `Redis` dans le docker-compose.yml:
   redis:
     image: redis:latest
     networks:
-      woody_net:
-        aliases:
-          - redis
-
+      - woody_net
     deploy:
-      replicas: 1
+      replicas: 3
 ```
 
-Fichier api/mian.py, section requête `heavy` modifiés:
+Fichier api/main.py, section requête `heavy` modifiés:
 
 
 ```
@@ -163,20 +160,25 @@ Si on effectue une requête déjà effectuée auparavant, le temps de réponse d
 
 Celà prenais 5sec pour la réquête heavy:
 
-![image](https://github.com/user-attachments/assets/290bcf09-f623-45b7-a7e2-661bcc69dd04)
-
-Il ne faut plus que 31ms mtn !!!
-
 ![image](https://github.com/user-attachments/assets/e5d49aca-2b75-4ba3-af1d-292699c769e7)
 
+Il ne faut plus que 31ms mtn !!!
 
 # 3. CDN
 
 - Documentez la mise en oeuvre du CDN dans le service Web
+
+J'ai utiliser la doc qui se trouve directement sur le site gcore: https://gcore.com/docs/cdn/cdn-resource-options/general/create-and-set-a-custom-domain-for-the-content-delivery-via-cdn
+
 - Documentez les mesures de performances obtenues après cette modification. 
+
+Le chargement de l'image passe de 16sec à 0,5sec, ce qui est un gain de temps ENORME!!! (Jamy on t'aime <3)
+![image](https://github.com/user-attachments/assets/ca215e2e-30ec-4605-805e-856eedd69808)
+
+
 - Analysez les résultats obtenus.  
 
-![image](https://github.com/user-attachments/assets/a56b28ce-3edc-4dcb-b87e-e2da73424925)
+![image](https://github.com/user-attachments/assets/bca65503-0b0f-4b94-9b91-7261c232a42f)
 
 # 4. Database
 
