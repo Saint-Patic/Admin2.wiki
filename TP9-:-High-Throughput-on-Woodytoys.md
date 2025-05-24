@@ -172,18 +172,21 @@ J'ai utiliser la doc qui se trouve directement sur le site gcore: https://gcore.
 
 - Documentez les mesures de performances obtenues après cette modification. 
 
-Le chargement de l'image passe de 16sec à 0,5sec, ce qui est un gain de temps ENORME!!! (Jamy on t'aime <3)
-![image](https://github.com/user-attachments/assets/ca215e2e-30ec-4605-805e-856eedd69808)
+Le chargement de l'image passe de 16 sec à 0,5 sec, ce qui est un gain de temps ENORME!!! (Jamy on t'aime <3)
 
+![image](https://github.com/user-attachments/assets/bca65503-0b0f-4b94-9b91-7261c232a42f)
+
+![énorme-jamy](https://github.com/user-attachments/assets/adb4452f-68cb-4932-9091-3073e95c02ea)
 
 - Analysez les résultats obtenus.  
 
-![image](https://github.com/user-attachments/assets/bca65503-0b0f-4b94-9b91-7261c232a42f)
+Bah il me semble que c'est mieux d'avoir un site qui charge en 0,5 sec plutôt qu'en 16 :)
 
 # 4. Database
 
 Citer et expliquer sur votre Wiki une solution pour améliorer les performances au niveau d'une DB? (une brève description et la présentation de l'un ou l'autre avantage, inconvenient, particularité, ... sont suffisants)
 
+Pour améliorer les performances, on utilise une réplication de base de données : une base principale gère les écritures, tandis qu’une réplique s’occupe des lectures. Cela permet de répartir la charge, d'accélérer les requêtes de lecture, tout en gardant les écritures centralisées.
 
 Par exemple celle ci:
-<img src="../img/woody_cqrs.png" width="700" />
+![image](https://github.com/user-attachments/assets/c483dd67-4fbd-49e0-8ac6-c25238d4120d)
