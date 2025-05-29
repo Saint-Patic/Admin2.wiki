@@ -1,7 +1,7 @@
 # TP10 : High Scalability on Woodytoys
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  Mr. Demarcq Alexis, Mr. Lemaire Nathan et Mr. Henrard Quentin
+Date de réalisation : 29/05/2025
 
 # 1. Micro-services
 
