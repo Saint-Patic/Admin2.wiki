@@ -6,7 +6,15 @@ Date de réalisation : 29/05/2025
 # 1. Micro-services
 
 Expliquez comment vous avez divisé votre infrastructure en différents micro-services, en illustrant par un schéma.  
+
+Au lieu de n'avoir qu'une seule API, on décide de la séparer en 3 API distinctes, une pour chaque micro-service (product, misc et order).
+
+![image](https://github.com/user-attachments/assets/1b7a97cc-0959-4de6-9f42-ddb028113e6e)
+
 - Qu'avez-vous dû adapter dans vos containers pour implémenter ces changements ?
+
+
+
 - Qu'avez-vous changé dans votre configuration nginx? 
 
 
