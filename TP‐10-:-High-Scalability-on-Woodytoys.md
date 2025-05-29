@@ -5,7 +5,7 @@ Date de réalisation : 29/05/2025
 
 # 1. Micro-services
 
-Expliquez comment vous avez divisé votre infrastructure en différents micro-services, en illustrant par un schéma.  
+**Expliquez comment vous avez divisé votre infrastructure en différents micro-services, en illustrant par un schéma.**  
 
 Au lieu de n'avoir qu'une seule API, on décide de la séparer en 3 API distinctes, une pour chaque micro-service (product, misc et order).
 
