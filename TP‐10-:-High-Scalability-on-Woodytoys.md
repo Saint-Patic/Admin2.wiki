@@ -120,6 +120,38 @@ def listen_for_orders():
 
 # 3. API Gateway
 
- - Documentez comment vous avez protégé votre API contre une utilisation abusive. 
- - Expliquez votre procédure de validation de votre API Gateway. 
+ - **Documentez comment vous avez protégé votre API contre une utilisation abusive.** 
+
+Pour éviter les abus sur notre API, nous avons configuré un système de limitation de requêtes dans Nginx. Chaque adresse IP ne peut envoyer que cinq requêtes par seconde. Si cette limite est dépassée, le serveur retourne une erreur `429 Too Many Requests`. Cette protection permet de maintenir la performance du service même en cas de surcharge ou de tentative d’attaque par déni de service.
+
+Ajouter cette ligne de code en haut du fichier de conf de nginx (`default.conf`) en dehors de server:
+
+```
+limit_req_zone $binary_remote_addr zone=gateway:1m rate=5r/s;
+```
+
+Il faut aussi rajouter ceci dans chaque location:
+
+```
+limit_req zone=gateway;
+    limit_req_status 429;
+```
+
+ - **Expliquez votre procédure de validation de votre API Gateway.** 
+ 
+Pour vérifier le bon fonctionnement de la limitation de débit configurée dans Nginx, deux tests ont été réalisés à l’aide de la commande `curl`. Dans le premier test, dix requêtes sont envoyées avec un intervalle de 0,2 seconde entre chacune. Toutes les réponses retournent un code `HTTP 200`, ce qui indique que le seuil de cinq requêtes par seconde n’a pas été dépassé. 
+
+```
+for i in {1..10}; do curl -s -o /dev/null -w "%{http_code}\n" -L http://localhost/api/ping;  sleep 0.2;  done
+```
+
+![image](https://github.com/user-attachments/assets/1fa78df6-e5cf-473d-8ff2-c9fd1359a099)
+
+Dans le second test, les mêmes dix requêtes sont envoyées, mais avec seulement 0,1 seconde d’intervalle. Cette fois, certaines réponses renvoient un code `429`, indiquant que la limite a été atteinte. L’alternance entre des réponses `200` et `429` montre que Nginx accepte les requêtes tant que le seuil n’est pas franchi, puis bloque celles qui dépassent la limite. Ces résultats confirment que la configuration de protection contre les abus via limit_req est bien effective.
+
+```
+for i in {1..10}; do curl -s -o /dev/null -w "%{http_code}\n" -L http://localhost/api/ping;  sleep 0.1;  done
+```
+
+![image](https://github.com/user-attachments/assets/aa9a6064-60a2-4339-a94f-830d745143c0)
  
