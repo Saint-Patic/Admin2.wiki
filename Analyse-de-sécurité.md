@@ -56,25 +56,62 @@ Voici une représentation de notre réseau VPS, il comprend un pare-feu, ici ipt
 | 10 | DDoS ou surcharge de trafic sur les services web | Moyenne | Fort | Élevé |
 
 # 4 - Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
-Différentes contre-mesures ont été appliquées pour obtenir une bonne sécurisation de notre VPS.
+Pour limiter les risques identifiés sur notre infrastructure, plusieurs contre-mesures sont mises en place, réparties entre les aspects techniques, organisationnels et opérationnels :
 
-### Accès au VPS
-* Accès au VPS uniquement possible via une clé ssh unique à chaque membres du groupe et sans mot de passe pour une meilleure sécurisation de l'accès au VPS
-* Port par défaut de connexion modifié
+## 1. Clés SSH (VPS)
+- Clés fortes utilisées
+- Permissions restreintes sur les fichiers (`~/.ssh`)
+- Audit régulier des accès
+- Documentation des utilisateurs autorisés
 
-### Pare-feu et service de bannissement
-* Ajout d'un pare-feu pour sécurisé le VPS contre les attaques
-* Ajout de fail2ban pour bannir les IPs qui tentent d'accéder au VPS sur plusieurs tentatives ratées
+## 2. Certificats TLS/SSL
+- Renouvellement automatique avec Let's Encrypt (`certbot`)
+- Stockage sécurisé
+- Monitoring des expirations
+- Documentation claire des procédures
 
-### Droits restreints
-Les utilisateurs que nous utilisons pour les TPs disposent des droits les plus bas possibles, comme ça même si quelqu'un arrive à s'y connecter, il sera restreint dans ces "mouvements".
+## 3. Fichiers de configuration sensibles
+- Versionnement dans un dépôt privé
+- Accès restreint (permissions Unix + Git)
+- Sauvegardes régulières
+- Documentation technique à jour
 
-### Maintenance du VPS et des certificats
-* Mises à jour régulières des logiciels et des différents services
-* Renouvellement automatiques des certificats avec certbot pour ne jamais en manquer
-* Consultations régulières des logs pour vérifier l'activité sur le VPS et vérifier que tout est en ordre
+## 4. Fichiers de logs
+- Rotation automatique avec `logrotate`
+- Durée de conservation limitée
+- Anonymisation des logs si nécessaire
 
+## 5. Service DNS
+- Accès restreint à l’administration des zones
+- DNSSEC activé pour protéger l’intégrité des enregistrements
+- Contrôles réguliers via outils comme `dnsviz`
 
+## 6. Service Web
+- En-têtes HTTP de sécurité activés (CSP, X-Frame-Options, etc.)
+- Validation des entrées utilisateur (anti-injection)
+- Mises à jour fréquentes des logiciels (framework, serveur)
+- Scans de vulnérabilités OWASP (ex. : avec `nikto`, `zap`)
+
+## 7. Service Mail
+- SPF, DKIM et DMARC configurés et testés
+- TLS actif pour le chiffrement des échanges
+- Monitoring de réputation et d’intégrité via MXToolbox
+
+## 8. Sauvegardes
+- Volumes persistants sauvegardés automatiquement
+- Stockage externe sécurisé (VPS ou cloud chiffré)
+- Tests réguliers de restauration
+
+## 9. Images Docker
+- Utilisation d’images officielles ou maintenues
+- Scans réguliers avec `trivy`
+- Mises à jour planifiées
+- Documentation minimale pour le redéploiement
+
+## 10. Protection contre la surcharge
+- Limitation de requêtes par IP (rate limiting via Nginx)
+- Système de cache activé pour les ressources statiques
+- Monitoring du trafic avec alertes en cas de pic
 # 5 - Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
 Même après la mise en place de mesures de sécurité, des risques résiduels subsistent. Il faut donc organiser une réaction en cas d'incident dans notre infrastructure.
 
