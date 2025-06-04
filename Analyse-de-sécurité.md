@@ -1,6 +1,34 @@
 Auteurs: Mr. Alexis Demarcq, Mr. Quentin Henrard et Mr. Nathan Lemaire
 
 # 1 - Identifier les biens à protéger
+### Liste des biens
+
+_**Biens physiques**_
+* VPS (Virtual Private Servers) : Nos trois VPS OVH hébergent nos conteneurs Docker. Ils constituent la base matérielle de notre déploiement. Leur compromission aurait un impact direct sur l’ensemble des services.
+
+_**Biens logiques**_
+* Certificats TLS/SSL : Émis par Let’s Encrypt pour notre domaine *.l2-1.ephec-ti.be, ils assurent la confidentialité des communications web.
+
+* Fichiers de configuration : Concernent les services DNS, Web et Mail. Ils contiennent souvent des informations sensibles (routes, identifiants, clés…).
+
+_**Ressources logicielles :**_
+
+* Images Docker
+
+* Volumes de données persistants
+
+* Scripts de déploiement (docker compose)
+
+* Fichiers .env
+
+_**Biens immatériels**_
+* Disponibilité des services (www, dns, mail)
+
+* Confidentialité des données utilisateurs et système
+
+* Intégrité des informations transmises et stockées
+
+* Fiabilité et réputation de l’infrastructure
 
 ## Schéma réseau
 
@@ -38,6 +66,7 @@ Voici une représentation de notre réseau VPS, il comprend un pare-feu, ici ipt
 * Données contenues dans les mails pourront être volées
 * Interception des mails si aucun certificat mis en place
 * Risques de spoofing et de pishing si absence de SPF ou DKIM ou DMARC
+
 
 
 # 3 - Evaluer les risques
