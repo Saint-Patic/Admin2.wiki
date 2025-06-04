@@ -41,33 +41,17 @@ Voici une représentation de notre réseau VPS, il comprend un pare-feu, ici ipt
 
 # 2 - Lister les vulnérabilités et menaces pesant sur ces biens
 
-### a) Config faites maison
-* Erreurs de configuration ce qui peut entraîner plusieurs problèmes différents comme le DNS qui ne fonctionne pas correctement
-* Aucune garantie que le système va tenir sur le long terme car non testé
-* Protection moins fiable contre des attaques DoS ou autre
-
-### b) Services sur un même VPS
-* Si une panne se présente, tous les services tombent en même temps
-* Conflits de ports
-* Surcharge du VPS à cause de toutes les configs qui peut amener à des ralentissements
-* Si attaque réussit, accès à tous les services
-
-### c) Chiffrement TLS/SSL et certificats
-* Si manquant, données et mots de passe exposés(MITM)
-* Oublie potentiel du renouvellement des certificats
-* Certificats mal générés: mauvais nom de domaine
-
-### d) Maintenance
-* Si oublie de mise à jour, les protocoles de sécurité et les services seront obsolètes
-* En cas d'incident, il y aura une perte des données si aucune sauvegarde n'est prévue
-
-### e) Serveur mail non sécurisé
-* Pourrait être utilisé comme relais pour distribuer des spams (open relay)
-* Données contenues dans les mails pourront être volées
-* Interception des mails si aucun certificat mis en place
-* Risques de spoofing et de pishing si absence de SPF ou DKIM ou DMARC
-
-
+| Bien | Confidentialité  | Intégrité | Disponibilité |
+|-----------------------------|--------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| VPS OVH | Clés SSH mal protégées | Configurations système modifiables | Dépendance OVH, absence de redondance |
+| Certificats TLS | Accès non restreint aux fichiers de certificats | Mauvaise gestion des certificats                                                | Expiration non surveillée |
+| Fichiers de configuration | Secrets en clair (mots de passe, tokens) | Risque de modification ou suppression | Impact en cas de suppression |
+| Volumes Docker | Données non chiffrées | Altération ou suppression | Perte ou corruption des données |
+| Images Docker | Utilisation d’images non officielles | Images compromises ou modifiées | Incompatibilités ou crash à l'exécution |
+| Service DNS | Fuite de zones DNS | Redirections malveillantes (DNS spoofing) | Serveur DNS injoignable |
+| Service www | Accès non sécurisé aux interfaces (fichiers sensibles, admin) | Risque d’injection, mauvaise configuration | DDoS, surcharge réseau, erreurs applicatives |
+| Service mail | Clés DKIM et TLS accessibles | Modification des entêtes, spams, usurpation d'identité                          | Retard de livraison, perte de mails, refus de relais |
+| Données utilisateur | Données non chiffrées | Mauvaise validation des entrées utilisateur | Base de données indisponible ou mal gérée |
 
 # 3 - Evaluer les risques
 
