@@ -95,10 +95,16 @@ Même après la mise en place de mesures de sécurité, des risques résiduels s
 * Réaction à l’incident
 * Récupération après incident
 
-En ce qui concerne le RPO (Recovery Point Objective) et le RTO (Recovery Time Objective):
-* RPO fixé à 3/4h car nos données sur le VPS ne sont pas très importantes vu qu'il s'agit que d'un travail scolaire. Mais si on parle au niveau d'une entreprise, il faut absolument réduire ce temps à 1h maximum car il s’agit de données beaucoup plus sensibles.
-* RTO fixé à 7h, cela peut paraître beaucoup mais c'est surtout car nous sommes encore en formation. Plus tard, ce temps pourra être largement réduit proportionnellement à notre maîtrise dans ce domaine
+- **RPO (Recovery Point Objective)** :  
+  Fixé à **1 heure**, ce qui signifie qu’en cas de panne, nous acceptons au maximum la perte d’une heure de données.  
+  → Cela nécessite des sauvegardes **fréquentes** et **automatisées** (ex. : toutes les 30 à 60 minutes) vers un stockage externe.
 
+- **RTO (Recovery Time Objective)** :  
+  Fixé à **2 heures**, c’est le délai maximal d’indisponibilité acceptable pour un service critique (site web, serveur mail).  
+  → Cela implique :
+  - Des **scripts de redéploiement rapide** (Docker Compose)
+  - Des **images validées** et maintenues à jour
+  - Une équipe capable d’intervenir **sans délai**
 
 # 6 - Evaluer et maintenir les contre-mesures
 Pour s'assurer et maintenir nos contre-mesures, nous devons les revoir le plus souvent possible pour les mettre à jours par rapport au potentielles failles ou attaques observés par exemple dans les logs. Il faut absolument aussi maintenir le VPS à jour le plus souvent possible pour garantir une stabilité maximale.
