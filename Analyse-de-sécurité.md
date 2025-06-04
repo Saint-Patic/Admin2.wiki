@@ -42,15 +42,18 @@ Voici une représentation de notre réseau VPS, il comprend un pare-feu, ici ipt
 
 # 3 - Evaluer les risques
 
-| N° | Menace / Vulnérabilité                                                                 | Impact  | Probabilité | Niveau de risque | Mesures de sécurité                                      |
-|----|------------------------------------------------------------------------------------------|---------|--------------|------------------|----------------------------------------------------------|
-| a  | Erreurs de config, DNS mal configuré, faible protection DoS, stabilité non garantie     | Élevé   | Moyenne      | Élevé            | Revue régulière des configs, tests, durcissement         |
-| b  | Panne globale, conflits de ports, surcharge VPS, surface d'attaque plus large           | Élevé   | Élevée       | Élevé         | Isolation par conteneurs, supervision, firewall   |
-| c  | Données exposées (MITM), oublis de renouvellement, certificat mal généré                | Élevé   | Moyenne      | Élevé            | Surveillance auto, renouvellement via Certbot  |
-| d  | Obsolescence logicielle, perte de données                                                | Élevé   | Moyenne      | Élevé            | Mises à jour régulières, backup planifié et vérifié      |
-| e  | Relais de spam (open relay), vol/interception de mails, spoofing                        | Élevé   | Élevée       | Élevé         | Configuration stricte, TLS, SPF, DKIM, DMARC             |
-
-
+| #  | Menace | Probabilité | Impact   | Estimation du risque |
+|----|------------------------------------------------------------------------------|-------------|----------|----------------------|
+| 1  | Clés SSH exposées sur le VPS | Moyenne | Fort | Élevé |
+| 2  | Fuite de certificats TLS (via mauvaise config ou accès disque) | Faible | Moyen | Moyen |
+| 3  | Suppression ou altération des fichiers de configuration | Moyenne | Fort | Élevé |
+| 4  | Fuite de données par fichiers de logs | Moyenne | Moyen | Moyen |
+| 5  | Compromission du service DNS (DNS spoofing) | Moyenne | Fort | Élevé |
+| 6  | Attaque sur le service Web (XSS, CSRF, etc.) | Moyenne | Fort | Élevé |
+| 7  | Fuite ou modification d’e-mails (DKIM/TLS, spoofing) | Moyenne | Fort | Élevé |
+| 8  | Perte ou vol de données dans les volumes Docker | Moyenne | Fort | Élevé |
+| 9  | Utilisation d’images Docker non sécurisées | Moyenne | Moyen | Moyen |
+| 10 | DDoS ou surcharge de trafic sur les services web | Moyenne | Fort | Élevé |
 
 # 4 - Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
 Différentes contre-mesures ont été appliquées pour obtenir une bonne sécurisation de notre VPS.
