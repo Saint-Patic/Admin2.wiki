@@ -1,6 +1,6 @@
 # TP6 : Sécurisation du service web public
 
-Noms des auteurs :  ....................................
+Noms des auteurs :  Alexis Demarcq, QUentin Henrard, Nathan Lemaire
 Date de réalisation : ....................................
 
 # 2. Sécurisation serveur
