@@ -212,14 +212,29 @@ Il a fallu rajouter ces deux lignes dans notre `named.conf` pour activer DNSSEC:
 
 ```
 inline-signing yes;
-  dnssec-policy default;
+dnssec-policy default;
 ```
 
 - Après redémarrage de votre serveur, quels changements observez-vous? 
 ## 2.2. Validation de la clé publique via la zone parente
 
 - Documentez la procédure de création du record DS
+
+Il faut tout d'abord générer une clé dans notre container dns:
+
+```
+dnssec-keygen -a RSASHA256 -b 2048 -n ZONE -f KSK <zone>
+```
+
+Ensuite, il suffit de générer le RR DS à partir de notre clé:
+
+```
+dnssec-dsfromkey -2 <key>.key
+```
+
 - Reproduisez ici votre record DS. 
+
+`l2-1.ephec-ti.be. IN DS 18020 8 2 532B859CC65689B4B9EB47F90D64AF17411A343E600FD62EB3ED7762830BD292`
 
 ## 2.3. Tester la sécurisation d'une zone DNS
 
@@ -227,10 +242,6 @@ inline-signing yes;
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
 - Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
-
-# Pour aller plus loin (facultatif)
-
-Si vous avez réalisé des bonus, documentez-les ici.  
 
 
 
