@@ -238,7 +238,12 @@ dnssec-dsfromkey -2 <key>.key
 
 ## 2.3. Tester la sécurisation d'une zone DNS
 
- - Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés. 
+- Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés.
+
+On a utilisé ce [site](https://dnssec-analyzer.verisignlabs.com/l2-1.ephec-ti.be) pour vérifier notre dns. L'erreur correspond au fait que notre RR DS n'est pas présent dans la zone parent.
+
+![image](https://github.com/user-attachments/assets/8b6bf5da-3f9b-4d17-97b9-14a2db95e10a)
+ 
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
 - Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
