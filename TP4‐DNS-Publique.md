@@ -17,7 +17,7 @@ Groupe 2TL2-1 : ```l2-1.ephec-ti.be```.
 
 Quelle sera votre hiérarchie de répertoires?  
 
-On a notre dossier `admin2` qui contient tout nos dossiers et fichiers. En ce qui concerne notre dns, on a pas encore faire de dossier spécifique. Donc, tout nos fichiers ce trouve directement dans `admin2`. Ce n'est pas le meilleur mais on le changera à l'avenir. Nous avons aussi un dossier `www` qui contient tout les fichiers nécessaires au bon fonctionnementde notre site statique.
+On a notre dossier `admin2` qui contient tout nos dossiers et fichiers. En ce qui concerne notre dns, on a pas encore fait de dossier spécifique. Donc, tout nos fichiers se trouvent directement dans `admin2`. Ce n'est pas le meilleur mais on le changera à l'avenir. Nous avons aussi un dossier `www` qui contient tout les fichiers nécessaires au bon fonctionnement de notre site statique.
 
 ```
 admin2
