@@ -143,7 +143,8 @@ Faites le bilan de la validation :
 On a utilisé la commande `dig`
 
 - Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
-Il fonctionne parfaitement
+
+![image](https://github.com/user-attachments/assets/c44ae02f-b16c-4c38-b12c-b6bb8c1ac243)
 
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
 Les logs ont été configurés pour être accessible via `docker logs dns`
